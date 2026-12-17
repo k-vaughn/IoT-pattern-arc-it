@@ -10,22 +10,39 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout ARC-IT pattern
+        uses: actions/checkout@v4
+
+      - name: Checkout IoT-pattern-common (schemas + pages generator)
+        uses: actions/checkout@v4
+        with:
+          repository: k-vaughn/IoT-pattern-common
+          path: IoT-pattern-common
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Generate site
-        working-directory: tools/pattern-pages
+          cache: npm
+          cache-dependency-path: IoT-pattern-common/tools/pattern-pages/package-lock.json
+
+      - name: Generate site from common pattern-pages tool
+        working-directory: IoT-pattern-common/tools/pattern-pages
         run: |
-          npm install
-          node src/cli.js --root ../.. --out site
+          npm ci || npm install
+          node src/cli.js --root "${{ github.workspace }}" --out "${{ github.workspace }}/site"
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
