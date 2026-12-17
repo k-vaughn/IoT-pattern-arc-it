@@ -1,0 +1,42 @@
+id = "arc-it-enterprise-viewpoint"
+kind = "pattern"
+pattern_type = "Viewpoint"
+name = "ARC-IT Enterprise Viewpoint"
+purl = "https://www.arc-it.net/id/arc-it/enterprise-viewpoint/9.4"
+purl_engine = "publisher"
+version = "9.4"
+git_tag = "v9.4"
+maturity = "approved"
+last_updated = 2026-10-15
+originating_domain = "Intelligent Transportation Systems"
+general_purpose = "N"
+entity_of_interest = "Cooperative and Intelligent Transportation Systems"
+description = """
+ARC-IT Enterprise Viewpoint: organizations and other entities that plan, develop,
+operate, maintain, or use ITS, including roles, relationships, and needs.
+"""
+content_ref = "enterprise.xml"
+homepage = "https://www.arc-it.net/"
+keywords = ["ITS", "ARC-IT", "enterprise", "viewpoint", "42010"]
+
+[[conforms_to]]
+purl = "https://w3id.org/sc41/schema/viewpoint/0.1.0"
+href = "../../IoT-pattern-common/schemas/viewpoint.xsd"
+
+[[related]]
+purl = "https://purl.org/sc41/pattern/iot-ra-business-viewpoint/1.0.0"
+relationship = "aligns-with"
+note = """
+Aligns with the IoT RA Business Viewpoint for overlapping business/enterprise concerns.
+Uses ARC-IT naming and presentation; not a straight structural specialization.
+Also addresses ITS-specific additional concerns.
+"""
+
+[[related]]
+purl = "https://www.arc-it.net/id/arc-it/9.4"
+relationship = "viewpoint-of"
+note = "Governing architecture pattern: ARC-IT."
+
+[approval]
+status = "registered"
+body = "SDO"

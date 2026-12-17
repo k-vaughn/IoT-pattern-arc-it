@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Viewpoint xmlns="http://iso-iec.example.org/sc41-viewpoint"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://iso-iec.example.org/sc41-viewpoint ../../IoT-pattern-common/schemas/viewpoint.xsd">
+  <Identification>
+    <Name>Enterprise Viewpoint</Name>
+    <PURL>https://www.arc-it.net/html/architecture/architecture.html#enterprise</PURL>
+    <Version>9.4</Version>
+  </Identification>
+  <Overview>
+    Conventions for describing organizations and other entities that plan, develop,
+    operate, maintain, or use ITS, including roles, relationships, and needs that
+    motivate ITS services.
+  </Overview>
+  <Concerns>
+    <Concern id="cn-roles">
+      <Name>Organizational roles and relationships</Name>
+      <Description>Who plans, develops, operates, maintains, or uses ITS services.</Description>
+    </Concern>
+    <Concern id="cn-needs">
+      <Name>Stakeholder needs motivating ITS services</Name>
+    </Concern>
+  </Concerns>
+  <Aspects>
+    <Aspect id="as-enterprise">
+      <Name>Enterprise / organizational</Name>
+      <ConcernRef>cn-roles</ConcernRef>
+      <ConcernRef>cn-needs</ConcernRef>
+    </Aspect>
+  </Aspects>
+  <TypicalStakeholders>
+    <Stakeholder id="st-agency">
+      <Name>Transportation agency</Name>
+      <Role>owner / operator</Role>
+      <ConcernRef>cn-roles</ConcernRef>
+      <ConcernRef>cn-needs</ConcernRef>
+    </Stakeholder>
+    <Stakeholder id="st-provider">
+      <Name>ITS service provider</Name>
+      <Role>operator</Role>
+      <ConcernRef>cn-roles</ConcernRef>
+    </Stakeholder>
+  </TypicalStakeholders>
+  <ModelKinds>
+    <ModelKind id="mk-enterprise">
+      <Name>Enterprise relationship model</Name>
+      <Description>Organizations, roles, relationships, and needs.</Description>
+      <ConcernRef>cn-roles</ConcernRef>
+      <ConcernRef>cn-needs</ConcernRef>
+      <AspectRef>as-enterprise</AspectRef>
+      <LanguageOrNotation>ARC-IT Enterprise View notation</LanguageOrNotation>
+      <Conventions>
+        Enterprise objects represent organizations or other entities; relationships
+        capture institutional and operational arrangements; needs motivate services.
+      </Conventions>
+    </ModelKind>
+  </ModelKinds>
+  <Sources>
+    <Source>
+      <Name>ARC-IT</Name>
+      <Href>https://www.arc-it.net/</Href>
+    </Source>
+  </Sources>
+  <ViewMethods>
+    <ViewMethod>
+      <Name>Identify stakeholders and needs</Name>
+      <Description>Enumerate organizations, roles, relationships, and needs for selected services.</Description>
+    </ViewMethod>
+  </ViewMethods>
+</Viewpoint>

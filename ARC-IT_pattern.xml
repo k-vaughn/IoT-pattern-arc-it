@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatternDescription xmlns="http://iso-iec.example.org/30141-pattern"
+                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                    xsi:schemaLocation="http://iso-iec.example.org/30141-pattern ../IoT-pattern-common/schemas/architecture-pattern.xsd">
+
+  <Identification>
+    <Name>Architecture Reference for Cooperative and Intelligent Transportation</Name>
+    <PURL>https://www.arc-it.net/id/arc-it/9.4</PURL>
+    <Version>9.4</Version>
+  </Identification>
+
+  <Status>
+    <LastUpdated>2026-10-15</LastUpdated>
+    <Maturity>approved</Maturity>
+  </Status>
+
+  <Context>
+    <OriginatingDomain>Intelligent Transportation Systems</OriginatingDomain>
+    <GeneralPurpose>N</GeneralPurpose>
+    <EntityOfInterest>Cooperative and Intelligent Transportation Systems</EntityOfInterest>
+    <Environment>
+      Surface transportation systems integrating components from multiple manufacturers
+      and owners across regional, national, and multi-national deployments
+      (United States, Australia, Canada, European Union, with insights from Japan).
+    </Environment>
+  </Context>
+
+  <Content>
+    <PatternType>Architecture Reference</PatternType>
+    <Description>
+      <![CDATA[The Architecture Reference for Cooperative and Intelligent Transportation (ARC-IT) is a reference architecture for planning, defining, and integrating intelligent transportation systems (ITS). It provides a common framework and vocabulary for describing transportation services, stakeholder needs and roles, system functions, physical systems, information exchanges, and communications standards. ARC-IT does not prescribe a particular implementation. Regional and project architectures are developed by tailoring its content to their needs.
+
+### Problem
+
+Intelligent transport systems (ITS) use information, communication, and control technologies to enhance safety, sustainability, efficiency, and comfort of the surface transport system. ITS deployments need to be able to integrate a diverse set of components form different manufacturers, often with different owners, into a cohesive system.
+
+### Specific Context
+
+ARC-IT was originally developed as the US National ITS reference Architecture and is maintained by the USDOT to assist state and local agencies in developing their regional and project architectures. The reference architecture is also resource used by product developers to better align their products with industry norms and by ITS service providers to better align with standard interfaces. Over the years, the reference architecture has been broadened to support ITS services and solutions for Australia, Canada, and the European Union with some additional insights from Japan.
+
+### Rationale
+
+ARC-IT is a mature product that reflects the contributions of a broad cross-section of the ITS community, including transportation practitioners, systems engineers, system developers, technology specialists, consultants, etc. It is actively maintained to reflect feedback from industry stakeholders.
+
+### Examples
+
+ITS projects within the US that receive USDOT funding are required to follow a systems engineering process, including having a documented architecture description. Virtually all these projects (and many others) use ARC-IT as their base reference architecture.]]>
+    </Description>
+    <Viewpoints>
+      <Viewpoint>
+        <Name>Enterprise Viewpoint</Name>
+        <Href>viewpoints/enterprise.xml</Href>
+      </Viewpoint>
+      <Viewpoint>
+        <Name>Functional Viewpoint</Name>
+        <Href>viewpoints/functional.xml</Href>
+      </Viewpoint>
+      <Viewpoint>
+        <Name>Physical Viewpoint</Name>
+        <Href>viewpoints/physical.xml</Href>
+      </Viewpoint>
+      <Viewpoint>
+        <Name>Communications Viewpoint</Name>
+        <Href>viewpoints/communications.xml</Href>
+      </Viewpoint>
+    </Viewpoints>
+    <Views>
+      <View>
+        <Name>Enterprise View</Name>
+        <Href>views/enterprise.xml</Href>
+        <GoverningViewpoint>
+          <Name>Enterprise Viewpoint</Name>
+          <Href>viewpoints/enterprise.xml</Href>
+        </GoverningViewpoint>
+      </View>
+      <View>
+        <Name>Functional View</Name>
+        <Href>views/functional.xml</Href>
+        <GoverningViewpoint>
+          <Name>Functional Viewpoint</Name>
+          <Href>viewpoints/functional.xml</Href>
+        </GoverningViewpoint>
+      </View>
+      <View>
+        <Name>Physical View</Name>
+        <Href>views/physical.xml</Href>
+        <GoverningViewpoint>
+          <Name>Physical Viewpoint</Name>
+          <Href>viewpoints/physical.xml</Href>
+        </GoverningViewpoint>
+      </View>
+      <View>
+        <Name>Communications View</Name>
+        <Href>views/communications.xml</Href>
+        <GoverningViewpoint>
+          <Name>Communications Viewpoint</Name>
+          <Href>viewpoints/communications.xml</Href>
+        </GoverningViewpoint>
+      </View>
+    </Views>
+  </Content>
+
+  <Stakeholders>
+    <Stakeholder id="st-agency">
+      <Name>Transportation agency</Name>
+      <Role>owner / operator</Role>
+      <Description>State and local agencies developing regional and project architectures.</Description>
+      <ConcernRef>cn-integration</ConcernRef>
+      <ConcernRef>cn-traceability</ConcernRef>
+    </Stakeholder>
+    <Stakeholder id="st-developer">
+      <Name>Product developer</Name>
+      <Role>supplier / developer</Role>
+      <Description>Organizations aligning products with industry norms and standard interfaces.</Description>
+      <ConcernRef>cn-interoperability</ConcernRef>
+    </Stakeholder>
+    <Stakeholder id="st-provider">
+      <Name>ITS service provider</Name>
+      <Role>operator / supplier</Role>
+      <ConcernRef>cn-interoperability</ConcernRef>
+      <ConcernRef>cn-integration</ConcernRef>
+    </Stakeholder>
+  </Stakeholders>
+
+  <Concerns>
+    <Concern id="cn-integration">
+      <Name>Multi-vendor system integration</Name>
+      <Description>Ability to integrate components from different manufacturers and owners into a cohesive ITS.</Description>
+      <StakeholderRef>st-agency</StakeholderRef>
+      <StakeholderRef>st-provider</StakeholderRef>
+    </Concern>
+    <Concern id="cn-interoperability">
+      <Name>Interface and standards alignment</Name>
+      <Description>Alignment of products and services with standard interfaces and communications solutions.</Description>
+      <StakeholderRef>st-developer</StakeholderRef>
+      <StakeholderRef>st-provider</StakeholderRef>
+    </Concern>
+    <Concern id="cn-traceability">
+      <Name>Service-to-implementation traceability</Name>
+      <Description>Navigation from transportation services and stakeholder needs to functions, systems, information exchanges, and communications solutions.</Description>
+      <StakeholderRef>st-agency</StakeholderRef>
+    </Concern>
+  </Concerns>
+
+  <Aspects>
+    <Aspect id="as-enterprise">
+      <Name>Enterprise / organizational</Name>
+      <ConcernRef>cn-integration</ConcernRef>
+    </Aspect>
+    <Aspect id="as-functional">
+      <Name>Functional / behavioral</Name>
+      <ConcernRef>cn-traceability</ConcernRef>
+    </Aspect>
+    <Aspect id="as-physical">
+      <Name>Physical / structural</Name>
+      <ConcernRef>cn-integration</ConcernRef>
+    </Aspect>
+    <Aspect id="as-communications">
+      <Name>Communications / informational</Name>
+      <ConcernRef>cn-interoperability</ConcernRef>
+    </Aspect>
+  </Aspects>
+
+  <Correspondences>
+    <Correspondence id="corr-service-package">
+      <Name>Service Package cross-view slice</Name>
+      <Relationship>traceability</Relationship>
+      <From>Service Package</From>
+      <To>Enterprise View</To>
+      <To>Functional View</To>
+      <To>Physical View</To>
+      <To>Communications View</To>
+      <Note>Each Service Package presents a service-oriented slice spanning the four views.</Note>
+    </Correspondence>
+    <Correspondence id="corr-triple-comms">
+      <Name>Physical Triple to Communications Solutions</Name>
+      <Relationship>refinement</Relationship>
+      <From>Physical View Triple</From>
+      <To>Communications View Solution</To>
+      <Note>A Triple (source, destination, Information Flow) associates Physical View exchanges with Communications View Solutions.</Note>
+    </Correspondence>
+  </Correspondences>
+
+  <ArchitectureRationales>
+    <ArchitectureRationale id="rat-four-views">
+      <Decision>Organize ARC-IT into four views (Enterprise, Functional, Physical, Communications)</Decision>
+      <Rationale>
+        Separation of concerns allows stakeholders to examine organizational roles,
+        logical behavior, physical assignment, and communications arrangements
+        independently while preserving cross-view traceability.
+      </Rationale>
+      <Alternatives>Single unified model; three-view (logical/physical/technical) only</Alternatives>
+      <ConcernRef>cn-traceability</ConcernRef>
+      <Affects>Enterprise Viewpoint</Affects>
+      <Affects>Functional Viewpoint</Affects>
+      <Affects>Physical Viewpoint</Affects>
+      <Affects>Communications Viewpoint</Affects>
+    </ArchitectureRationale>
+  </ArchitectureRationales>
+
+  <RelatedPatterns>
+    <RelatedPattern>
+      <TargetId>iso_14813_1_2024</TargetId>
+      <TargetType>architecture_pattern</TargetType>
+      <Relationship>related</Relationship>
+      <Note>ISO 14813-1:2024</Note>
+    </RelatedPattern>
+  </RelatedPatterns>
+
+</PatternDescription>

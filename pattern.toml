@@ -1,0 +1,42 @@
+id = "arc-it"
+kind = "pattern"
+pattern_type = "Architecture Reference"
+name = "Architecture Reference for Cooperative and Intelligent Transportation"
+purl = "https://www.arc-it.net/id/arc-it/9.4"
+purl_engine = "publisher"
+version = "9.4"
+git_tag = "v9.4"
+maturity = "approved"
+last_updated = 2026-10-15
+originating_domain = "Intelligent Transportation Systems"
+general_purpose = "N"
+entity_of_interest = "Cooperative and Intelligent Transportation Systems"
+description = """
+The Architecture Reference for Cooperative and Intelligent Transportation (ARC-IT)
+is a reference architecture for planning, defining, and integrating intelligent
+transportation systems (ITS).
+"""
+content_ref = "ARC-IT_pattern.xml"
+repository = "https://github.com/example/IoT-pattern-arc-it"
+pages_url = "https://example.github.io/IoT-pattern-arc-it/"
+homepage = "https://www.arc-it.net/"
+keywords = ["ITS", "ARC-IT", "reference-architecture", "42010"]
+
+[[conforms_to]]
+purl = "https://w3id.org/sc41/schema/architecture-pattern/0.1.0"
+href = "../IoT-pattern-common/schemas/architecture-pattern.xsd"
+
+# Not a structural specialization of the IoT RA — different names and presentation,
+# while addressing overlapping (and additional) concerns.
+[[related]]
+purl = "https://w3id.org/sc41/pattern/iot-reference-architecture/0.1.0"
+relationship = "aligns-with"
+note = """
+ARC-IT aligns with the IoT Reference Architecture at the architecture-pattern level.
+It is not a straight schema/structure extension; naming and methods of presentation differ,
+but it is intended to address the same concerns as well as ITS-specific additional concerns.
+"""
+
+[approval]
+status = "registered"
+body = "SDO"

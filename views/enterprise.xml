@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<View xmlns="http://iso-iec.example.org/sc41-view"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://iso-iec.example.org/sc41-view ../../IoT-pattern-common/schemas/view.xsd">
+  <Identification>
+    <Name>Enterprise View</Name>
+    <PURL>https://www.arc-it.net/html/architecture/architecture.html#enterprise</PURL>
+    <Version>9.4</Version>
+  </Identification>
+  <Overview>
+    Describes the organizations and other entities that plan, develop, operate,
+    maintain, or use ITS. Defines their roles and relationships and captures the
+    needs that motivate ITS services.
+  </Overview>
+  <GoverningViewpoint>
+    <Name>Enterprise Viewpoint</Name>
+    <Href>../viewpoints/enterprise.xml</Href>
+  </GoverningViewpoint>
+  <ViewComponents>
+    <ViewComponent id="vc-enterprise-objects">
+      <Name>Enterprise Objects and Relationships</Name>
+      <Version>9.4</Version>
+      <ModelKindRef>mk-enterprise</ModelKindRef>
+      <Description>
+        Catalog of enterprise objects, roles, relationships, and associated needs
+        used across ARC-IT Service Packages.
+      </Description>
+      <Href>https://www.arc-it.net/</Href>
+    </ViewComponent>
+  </ViewComponents>
+</View>
