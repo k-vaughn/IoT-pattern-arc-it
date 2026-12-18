@@ -2,34 +2,36 @@
 
 External sample pattern: **ARC-IT**. Independently versioned from SC 41 common assets.
 
-Schemas, registry, and the Pages generator live in **[IoT-pattern-common](https://github.com/k-vaughn/IoT-pattern-common)**.
+Schemas, registry, and tooling live in **[IoT-pattern-common](https://github.com/k-vaughn/IoT-pattern-common)**.
 
-## Key files
+## Single source of truth
 
-- `pattern.toml` — registry metadata sidecar
-- `ARC-IT_pattern.xml` — architecture pattern body (Markdown in `Content/Description`)
-- `viewpoints/`, `views/` — linked 42010 resources
+| Edit this | Purpose |
+|-----------|---------|
+| **`pattern.json`** | Canonical pattern body (Identification, Status, Context, Markdown Description, 42010 sections, …) |
+| **`registry.toml`** | Registry-only facts (URLs, keywords, `related`, approval) |
+| **`pattern.toml`** | **Generated** — do not edit; produced by sync |
+| **`ARC-IT_pattern.xml`** | **Generated SMART projection** — do not hand-edit |
 
-## Validate (local sibling checkout)
+```bash
+# Sync registry sidecar
+node ../IoT-pattern-common/tools/sync-pattern-meta/sync.mjs --root .
+
+# Validate JSON + regenerate SMART XML (and optional ReqIF)
+cd ../IoT-pattern-common/tools/pattern-export && npm install
+node src/cli.js validate --in ../../IoT-pattern-arc-it/pattern.json
+node src/cli.js xml --in ../../IoT-pattern-arc-it/pattern.json --out ../../IoT-pattern-arc-it/ARC-IT_pattern.xml
+node src/cli.js reqif --in ../../IoT-pattern-arc-it/pattern.json --out ../../IoT-pattern-arc-it/build/ARC-IT.reqif
+```
+
+The common registry catalogs ARC-IT via a **pointer** (`registry/catalog/patterns/arc-it.toml`) that loads this repo’s `pattern.toml` at build time — no hand-copied duplicate.
+
+## Validate projections (local sibling checkout)
 
 ```bash
 xmllint --noout --schema ../IoT-pattern-common/schemas/architecture-pattern.xsd ARC-IT_pattern.xml
-xmllint --noout --schema ../IoT-pattern-common/schemas/viewpoint.xsd viewpoints/enterprise.xml
-xmllint --noout --schema ../IoT-pattern-common/schemas/view.xsd views/enterprise.xml
 ```
 
 ## Pages
 
-**GitHub Actions** publishes the site on push to `main` (Settings → Pages → Source: GitHub Actions). The workflow checks out `k-vaughn/IoT-pattern-common` and runs `tools/pattern-pages` against this repo.
-
-Locally:
-
-```bash
-cd ../IoT-pattern-common/tools/pattern-pages && npm install
-node src/cli.js --root ../../../IoT-pattern-arc-it --out site
-open ../../../IoT-pattern-arc-it/site/index.html
-```
-
-Site URL (after Pages is enabled): https://k-vaughn.github.io/IoT-pattern-arc-it/
-
-Registration entry: `IoT-pattern-common/registry/catalog/patterns/arc-it.toml`.
+GitHub Actions validates `pattern.json`, regenerates the XML projection, checks `pattern.toml` sync, and publishes https://k-vaughn.github.io/IoT-pattern-arc-it/ using tools from `IoT-pattern-common`.

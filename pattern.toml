@@ -1,3 +1,7 @@
+# GENERATED FILE — do not edit by hand.
+# Source of truth: pattern JSON + registry.toml
+# Regenerate: node ../IoT-pattern-common/tools/sync-pattern-meta/sync.mjs --root .
+
 id = "arc-it"
 kind = "pattern"
 pattern_type = "Architecture Reference"
@@ -7,16 +11,12 @@ purl_engine = "publisher"
 version = "9.4"
 git_tag = "v9.4"
 maturity = "approved"
-last_updated = 2026-10-15
+last_updated = "2026-10-15"
 originating_domain = "Intelligent Transportation Systems"
 general_purpose = "N"
 entity_of_interest = "Cooperative and Intelligent Transportation Systems"
-description = """
-The Architecture Reference for Cooperative and Intelligent Transportation (ARC-IT)
-is a reference architecture for planning, defining, and integrating intelligent
-transportation systems (ITS).
-"""
-content_ref = "ARC-IT_pattern.xml"
+description = "The Architecture Reference for Cooperative and Intelligent Transportation (ARC-IT) is a reference architecture for planning, defining, and integrating intelligent transportation systems (ITS). It provides a common framework and vocabulary for describing transportation services, stakeholder needs and roles, system functions, physical systems, information exchanges, and communications standards. ARC-IT does not prescribe a particular implementation. Regional and project architectures are developed by tailoring its content to their needs."
+content_ref = "pattern.json"
 repository = "https://github.com/k-vaughn/IoT-pattern-arc-it"
 pages_url = "https://k-vaughn.github.io/IoT-pattern-arc-it/"
 homepage = "https://www.arc-it.net/"
@@ -26,8 +26,6 @@ keywords = ["ITS", "ARC-IT", "reference-architecture", "42010"]
 purl = "https://w3id.org/sc41/schema/architecture-pattern/0.1.0"
 href = "../IoT-pattern-common/schemas/architecture-pattern.xsd"
 
-# Not a structural specialization of the IoT RA — different names and presentation,
-# while addressing overlapping (and additional) concerns.
 [[related]]
 purl = "https://w3id.org/sc41/pattern/iot-reference-architecture/0.1.0"
 relationship = "aligns-with"
@@ -35,6 +33,7 @@ note = """
 ARC-IT aligns with the IoT Reference Architecture at the architecture-pattern level.
 It is not a straight schema/structure extension; naming and methods of presentation differ,
 but it is intended to address the same concerns as well as ITS-specific additional concerns.
+
 """
 
 [approval]

@@ -21,7 +21,7 @@ jobs:
       - name: Checkout ARC-IT pattern
         uses: actions/checkout@v4
 
-      - name: Checkout IoT-pattern-common (schemas + pages generator)
+      - name: Checkout IoT-pattern-common (schemas + tools)
         uses: actions/checkout@v4
         with:
           repository: k-vaughn/IoT-pattern-common
@@ -31,7 +31,26 @@ jobs:
         with:
           node-version: "20"
           cache: npm
-          cache-dependency-path: IoT-pattern-common/tools/pattern-pages/package-lock.json
+          cache-dependency-path: |
+            IoT-pattern-common/tools/pattern-pages/package-lock.json
+            IoT-pattern-common/tools/pattern-export/package-lock.json
+            IoT-pattern-common/tools/sync-pattern-meta/package-lock.json
+
+      - name: Validate pattern.json and generate SMART XML projection
+        working-directory: IoT-pattern-common/tools/pattern-export
+        run: |
+          npm ci || npm install
+          node src/cli.js validate --in "${{ github.workspace }}/pattern.json"
+          node src/cli.js xml \
+            --in "${{ github.workspace }}/pattern.json" \
+            --out "${{ github.workspace }}/ARC-IT_pattern.xml" \
+            --schema-location "http://iso-iec.example.org/30141-pattern IoT-pattern-common/schemas/architecture-pattern.xsd"
+
+      - name: Verify pattern.toml is synced from pattern.json + registry.toml
+        working-directory: IoT-pattern-common/tools/sync-pattern-meta
+        run: |
+          npm ci || npm install
+          node sync.mjs --root "${{ github.workspace }}" --check
 
       - name: Generate site from common pattern-pages tool
         working-directory: IoT-pattern-common/tools/pattern-pages

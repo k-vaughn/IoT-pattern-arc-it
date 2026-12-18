@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- GENERATED from pattern.json — do not edit by hand -->
 <PatternDescription xmlns="http://iso-iec.example.org/30141-pattern"
                     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                     xsi:schemaLocation="http://iso-iec.example.org/30141-pattern ../IoT-pattern-common/schemas/architecture-pattern.xsd">
@@ -18,17 +19,12 @@
     <OriginatingDomain>Intelligent Transportation Systems</OriginatingDomain>
     <GeneralPurpose>N</GeneralPurpose>
     <EntityOfInterest>Cooperative and Intelligent Transportation Systems</EntityOfInterest>
-    <Environment>
-      Surface transportation systems integrating components from multiple manufacturers
-      and owners across regional, national, and multi-national deployments
-      (United States, Australia, Canada, European Union, with insights from Japan).
-    </Environment>
+    <Environment>Surface transportation systems integrating components from multiple manufacturers and owners across regional, national, and multi-national deployments (United States, Australia, Canada, European Union, with insights from Japan).</Environment>
   </Context>
 
   <Content>
     <PatternType>Architecture Reference</PatternType>
-    <Description>
-      <![CDATA[The Architecture Reference for Cooperative and Intelligent Transportation (ARC-IT) is a reference architecture for planning, defining, and integrating intelligent transportation systems (ITS). It provides a common framework and vocabulary for describing transportation services, stakeholder needs and roles, system functions, physical systems, information exchanges, and communications standards. ARC-IT does not prescribe a particular implementation. Regional and project architectures are developed by tailoring its content to their needs.
+    <Description><![CDATA[The Architecture Reference for Cooperative and Intelligent Transportation (ARC-IT) is a reference architecture for planning, defining, and integrating intelligent transportation systems (ITS). It provides a common framework and vocabulary for describing transportation services, stakeholder needs and roles, system functions, physical systems, information exchanges, and communications standards. ARC-IT does not prescribe a particular implementation. Regional and project architectures are developed by tailoring its content to their needs.
 
 ### Problem
 
@@ -44,8 +40,7 @@ ARC-IT is a mature product that reflects the contributions of a broad cross-sect
 
 ### Examples
 
-ITS projects within the US that receive USDOT funding are required to follow a systems engineering process, including having a documented architecture description. Virtually all these projects (and many others) use ARC-IT as their base reference architecture.]]>
-    </Description>
+ITS projects within the US that receive USDOT funding are required to follow a systems engineering process, including having a documented architecture description. Virtually all these projects (and many others) use ARC-IT as their base reference architecture.]]></Description>
     <Viewpoints>
       <Viewpoint>
         <Name>Enterprise Viewpoint</Name>
@@ -184,11 +179,7 @@ ITS projects within the US that receive USDOT funding are required to follow a s
   <ArchitectureRationales>
     <ArchitectureRationale id="rat-four-views">
       <Decision>Organize ARC-IT into four views (Enterprise, Functional, Physical, Communications)</Decision>
-      <Rationale>
-        Separation of concerns allows stakeholders to examine organizational roles,
-        logical behavior, physical assignment, and communications arrangements
-        independently while preserving cross-view traceability.
-      </Rationale>
+      <Rationale>Separation of concerns allows stakeholders to examine organizational roles, logical behavior, physical assignment, and communications arrangements independently while preserving cross-view traceability.</Rationale>
       <Alternatives>Single unified model; three-view (logical/physical/technical) only</Alternatives>
       <ConcernRef>cn-traceability</ConcernRef>
       <Affects>Enterprise Viewpoint</Affects>

@@ -1,0 +1,33 @@
+# Registry-only facts for ARC-IT.
+# Identification / Status / Context / Description come from pattern.json
+# via: node ../IoT-pattern-common/tools/sync-pattern-meta/sync.mjs --root .
+
+id = "arc-it"
+kind = "pattern"
+content_ref = "pattern.json"
+purl_engine = "publisher"
+git_tag = "v9.4"
+repository = "https://github.com/k-vaughn/IoT-pattern-arc-it"
+pages_url = "https://k-vaughn.github.io/IoT-pattern-arc-it/"
+homepage = "https://www.arc-it.net/"
+keywords = ["ITS", "ARC-IT", "reference-architecture", "42010"]
+
+# Optional short blurb for the catalog card (otherwise first Markdown paragraph is used)
+# description_override = "..."
+
+[[conforms_to]]
+purl = "https://w3id.org/sc41/schema/architecture-pattern/0.1.0"
+href = "../IoT-pattern-common/schemas/architecture-pattern.xsd"
+
+[[related]]
+purl = "https://w3id.org/sc41/pattern/iot-reference-architecture/0.1.0"
+relationship = "aligns-with"
+note = """
+ARC-IT aligns with the IoT Reference Architecture at the architecture-pattern level.
+It is not a straight schema/structure extension; naming and methods of presentation differ,
+but it is intended to address the same concerns as well as ITS-specific additional concerns.
+"""
+
+[approval]
+status = "registered"
+body = "SDO"
